@@ -44,5 +44,5 @@ next-env.d.ts
 /Videos/
 /videos/
 *.mp4
-.agents/skills/gemini-frontend-design/*.pdf
+*.pdf
 .agents/skills/gemini-frontend-design/*.png
