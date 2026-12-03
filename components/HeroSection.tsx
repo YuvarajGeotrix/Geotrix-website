@@ -7,10 +7,12 @@ import Link from "next/link";
 const TOTAL_FRAMES = 188;
 const MAX_CONCURRENT_FETCHES = 4;
 const LERP_FACTOR = 0.14;
+// Remove "/Geotrix-website" if deploying to a custom domain
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/Geotrix-website" : "";
 
 function getFrameSrc(index: number): string {
   const frameNumber = Math.min(Math.max(index + 1, 1), TOTAL_FRAMES);
-  return `/frames/frame_${String(frameNumber).padStart(4, "0")}.webp`;
+  return `${BASE_PATH}/frames/frame_${String(frameNumber).padStart(4, "0")}.webp`;
 }
 
 function buildKeyframeOrder(total: number): {
@@ -296,7 +298,7 @@ export function HeroSection() {
         className="relative min-h-[85vh] w-full overflow-hidden border-b border-[#E2E6EA] bg-slate-950"
       >
         <img
-          src="/frames/frame_0001.webp"
+          src={`${BASE_PATH}/frames/frame_0001.webp`}
           alt="Geotrix architectural glass building facade"
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover"
@@ -326,7 +328,7 @@ export function HeroSection() {
       >
         {/* Priority static fallback frame_0001.webp for zero blank flash */}
         <img
-          src="/frames/frame_0001.webp"
+          src={`${BASE_PATH}/frames/frame_0001.webp`}
           alt="Geotrix architectural glass building facade"
           sizes="100vw"
           fetchPriority="high"
