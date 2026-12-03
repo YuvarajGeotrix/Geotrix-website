@@ -46,3 +46,10 @@ next-env.d.ts
 *.mp4
 *.pdf
 .agents/skills/gemini-frontend-design/*.png
+
+# raw video sources & reference assets (served assets live in public/)
+/Videos/
+/videos/
+*.mp4
+*.pdf
+.agents/skills/gemini-frontend-design/*.png
